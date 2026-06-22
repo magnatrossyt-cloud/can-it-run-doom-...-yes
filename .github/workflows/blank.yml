@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Play DOOM in your Browser</title>
+    <!-- Include the JS-DOS styling and emulator library -->
+    <link rel="stylesheet" href="https://js-dos.com/v7/build/js-dos.css">
+    <script src="https://js-dos.com/v7/build/js-dos.js"></script>
+    <style>
+        /* CSS to style the page and center the game screen */
+        body {
+            background-color: #111;
+            color: #fff;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        h1 {
+            color: #ff3333;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+            text-shadow: 0 0 10px rgba(255, 51, 51, 0.5);
+        }
+
+        p {
+            color: #aaa;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        /* Container for the game screen */
+        #doom-container {
+            width: 640px;
+            height: 400px;
+            border: 4px solid #333;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+            background-color: #000;
+        }
+
+        .controls-hint {
+            margin-top: 15px;
+            font-size: 12px;
+            color: #666;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>DOOM (1993)</h1>
+    <p>Loading shareware version directly in your browser...</p>
+
+    <!-- The actual game window goes here -->
+    <div id="doom-container"></div>
+
+    <div class="controls-hint">
+        <strong>Controls:</strong> Arrow Keys to Move | Ctrl to Fire | Spacebar to Open Doors | Alt + Arrow to Strafe
+    </div>
+
+    <script>
+        // JavaScript to load the original DOOM shareware zip file into the DOS emulator
+        Dos(document.getElementById("doom-container"), {
+            wdosboxUrl: "https://js-dos.com/v7/build/wdosbox.js"
+        }).then((runtime) => {
+            runtime.bootstrap({
+                // This fetches a pre-packaged DOS shareware version of DOOM
+                doom: "https://js-dos.com/cdn/upload/DOOM-@msdos.zip"
+            }).then((dosbox) => {
+                // Command to start the game executable automatically
+                dosbox.run("DOOM.EXE");
+            });
+        });
+    </script>
+
+</body>
+</html>
